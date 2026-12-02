@@ -1,68 +1,115 @@
-// LLQP · Life Insurance module · Chapter 12: Policy Contract, Delivery and Ongoing Service.
-window.NOTES = window.NOTES || {}; window.QB_HARD = window.QB_HARD || {}; window.GLOSSARY = window.GLOSSARY || [];
+// AMF (LLQP, Civil Code version) · Life Insurance module · Chapter 12: Policy Contract, Delivery and Ongoing Service.
+window.NOTES = window.NOTES || {}; window.QB_HARD = window.QB_HARD || {}; window.GLOSSARY = window.GLOSSARY || []; window.DRILLS = window.DRILLS || {};
 
 window.NOTES.lqcontract = `
-<p class="syl">LLQP · Life Insurance module · Chapter 12 of 12 · Policy Contract, Delivery and Ongoing Service</p>
-<p>This chapter covers the standard provisions found in life insurance contracts (grace period, lapse and reinstatement, the suicide exclusion, assignments, beneficiary designations and settlement options), how death claims are handled, and the ongoing service an agent owes clients as their lives change.</p>
+<p class="syl">AMF · Life Insurance exam · Chapter 12 of 12 · The Policy Contract, Claims and Ongoing Service</p>
+<p>This chapter follows the policy after the sale: what makes up the contract, the standard provisions the Civil Code imposes, changes of ownership and beneficiaries, what happens to the proceeds in special situations, settlement options, how a death claim is paid, and the service a representative owes over the years. Many rules here also appear in the Ethics exam (Lessons 2 and 3); in the Life exam they come as cases and calculations.</p>
 
-<h3>1. The contract</h3>
+<h3>1. The contract <span class="hot">Highly tested</span></h3>
 <ul>
-  <li>A life insurance contract is formed by an <b>offer</b> (the application), <b>acceptance</b> (the insurer issuing the policy), <b>consideration</b> (the premium and the insurer's promise), parties with legal <b>capacity</b>, and a <b>legal purpose</b>.</li>
-  <li>The <b>entire contract</b> is the policy, the application and any amendments or riders.</li>
-  <li>It's a <b>contract of adhesion</b>: the insurer writes it and the client can only accept or refuse, so any <b>ambiguity is interpreted in favour of the policyowner</b>.</li>
+  <li>The contract is made up of the <b>policy</b>, the <b>application</b> (a copy is given with the policy), and any <b>amendments, riders and endorsements</b>. The representative's notes, illustrations and brochures aren't part of it.</li>
+  <li>If the policy <b>differs from the application</b>, the <b>application prevails</b> unless the insurer pointed out the differences in writing in a separate document.</li>
+  <li>The policy is a <b>contract of adhesion</b>: ambiguous wording is interpreted <b>in favour of the client</b> (the adhering party), and abusive clauses are null or reducible.</li>
+  <li>The Civil Code's insurance rules are largely of <b>public order</b>: a clause giving the client, insured or beneficiary fewer rights than the Code is without effect.</li>
+  <li>Contracts are in French unless the parties expressly choose another language (for example English).</li>
 </ul>
 
-<h3>2. Standard provisions <span class="hot">Highly tested</span></h3>
+<h3>2. Standard provisions under the Civil Code <span class="hot">Highly tested</span></h3>
 <table>
-  <tr><th>Provision</th><th>What it says</th></tr>
-  <tr><td><b>Grace period</b></td><td>After a premium due date, coverage continues for a grace period (typically 30 or 31 days). If the life insured dies during it, the death benefit is paid <b>minus the overdue premium</b>. If the premium isn't paid by the end, the policy <b>lapses</b> (or a non-forfeiture option applies)</td></tr>
-  <tr><td><b>Reinstatement</b></td><td>A lapsed policy can usually be reinstated within <b>two years</b> by providing <b>evidence of insurability</b> and paying the overdue premiums with interest. The <b>contestable period</b> (and usually the suicide exclusion) <b>restart</b> from reinstatement</td></tr>
-  <tr><td><b>Incontestability</b></td><td>After two years, the policy can't be contested for misrepresentation, except fraud</td></tr>
-  <tr><td><b>Suicide exclusion</b></td><td>If the life insured dies by suicide within <b>two years</b> of issue (or reinstatement), the insurer refunds the premiums instead of paying the death benefit</td></tr>
-  <tr><td><b>Misstatement of age or sex</b></td><td>The benefit is adjusted to what the premiums would have bought</td></tr>
-  <tr><td><b>Exclusions</b></td><td>Some policies exclude specific risks (e.g. war, certain aviation)</td></tr>
+  <tr><th>Provision</th><th>Rule</th></tr>
+  <tr><td>Effective date</td><td>On the insurer's <b>acceptance</b>, if accepted unchanged, the first premium is paid and insurability hasn't changed</td></tr>
+  <tr><td>Grace period</td><td>Usually 30 or 31 days for premiums after the first; coverage continues, and if the insured dies the unpaid premium is deducted</td></tr>
+  <tr><td>Lapse and non-forfeiture</td><td>Unpaid after the grace period → the policy terminates, unless an automatic premium loan or another non-forfeiture option applies</td></tr>
+  <tr><td>Reinstatement</td><td>Within <b>2 years</b> of termination, if the insured is still insurable and arrears (with interest) and loans are paid; contestability and suicide periods restart</td></tr>
+  <tr><td>Incontestability</td><td>After <b>2 years</b> in force, no annulment or reduction for misrepresentation, except for <b>fraud</b> (and disability beginning in the first 2 years)</td></tr>
+  <tr><td>Suicide</td><td>Covered unless there's an express exclusion; the exclusion lasts at most <b>2 years</b> of uninterrupted coverage (increases get their own 2 years)</td></tr>
+  <tr><td>Misstatement of age</td><td>Not annulled: the sum insured × premium paid ÷ correct premium</td></tr>
+  <tr><td>Increase in risk</td><td>The insured doesn't have to report risks that arise after issue (a new hobby, smoking)</td></tr>
+  <tr><td>Payment of claims</td><td>Within <b>30 days</b> of receiving the required proof</td></tr>
+  <tr><td>Prescription</td><td><b>3 years</b> to sue from the day the right of action arises</td></tr>
+  <tr><td>Review period</td><td>By industry guideline, <b>10 days</b> after delivery to cancel for a full refund</td></tr>
 </table>
-<div class="ex"><b>Example:</b> Leah's $250,000 policy has a monthly premium of $180 due June 1. She dies on June 20 without having paid it, during the grace period. Her beneficiary receives 250,000 − 180 = <b>$249,820</b>.</div>
+<div class="calc"><b>Grace period.</b> Leah's $250,000 policy has a $180 monthly premium due June 1. She dies June 20, during the grace period, without paying it.<br>
+Benefit = 250,000 − 180 = <b>$249,820</b>.<br><br>
+<b>Suicide.</b> With an exclusion clause, suicide 14 months after issue → the insurer refunds the premiums. Suicide 26 months after issue (uninterrupted coverage) → the full benefit is paid.</div>
 
-<h3>3. Ownership, assignment and beneficiaries</h3>
+<h3>3. Ownership changes</h3>
 <ul>
-  <li><b>Absolute assignment</b>: transfers ownership permanently (e.g. to a charity or a child). <b>Collateral assignment</b>: pledges the policy as security for a loan; the lender is repaid first and the owner keeps ownership.</li>
-  <li><b>Revocable beneficiaries</b> can be changed by the owner at any time (by notice to the insurer, or by a later will in common law provinces). <b>Irrevocable beneficiaries</b> must consent to changes.</li>
-  <li>Name <b>contingent</b> beneficiaries in case the primary beneficiary dies first, and a <b>trustee</b> for minor beneficiaries.</li>
-  <li><b>Common disaster</b>: if the life insured and the beneficiary die together and the order of death can't be determined, the law presumes the <b>beneficiary died first</b>, so the proceeds go to the contingent beneficiary (or the owner's estate). Some policies require the beneficiary to survive the life insured by a set number of days.</li>
-  <li><b>Divorce</b> doesn't automatically remove an ex-spouse who is a revocable beneficiary: the owner must change the designation.</li>
+  <li><b>Absolute assignment</b> (cession): transfers all the policyholder's rights to someone else, who becomes the policyholder. Examples: a gift of the policy to an adult child, a sale to a company. It's a disposition for tax purposes, except the rollovers to a spouse or to a child who is the insured.</li>
+  <li><b>Hypothec</b> (the common law collateral assignment): secures a debt; the policyholder keeps ownership, and the creditor is paid first up to the balance owed.</li>
+  <li>Both must be <b>notified in writing to the insurer</b>, and both require the <b>consent of an irrevocable beneficiary</b>.</li>
+  <li>A <b>subrogated policyholder</b> takes over automatically if the policyholder dies before the insured. Without one, the policy passes through the policyholder's succession.</li>
 </ul>
 
-<h3>4. Settlement options</h3>
+<h3>4. Beneficiaries: changes and special situations <span class="hot">Highly tested</span></h3>
+<ul>
+  <li>A <b>revocable</b> designation can be changed by the policyholder at any time, in writing (on the insurer's form, or in another writing, including a will). The change should be sent to the insurer, which is discharged if it pays the last beneficiary it knew of in good faith.</li>
+  <li>A <b>married or civil union spouse</b> named outside a will is <b>irrevocable</b> unless the designation says otherwise. An irrevocable beneficiary must consent to any change, loan, surrender, assignment or hypothec.</li>
+  <li><b>Divorce or dissolution</b> of a civil union makes the ex-spouse's designation <b>lapse</b>, even if it was irrevocable (legal separation doesn't), unless the policyholder confirms it in writing to the insurer.</li>
+  <li><b>Beneficiary dies first</b>: no representation; the share goes to the co-beneficiaries, otherwise to contingent beneficiaries, otherwise to the policyholder or their succession.</li>
+  <li><b>Simultaneous deaths</b>: the insured is deemed to have <b>survived</b> the beneficiary.</li>
+  <li><b>Minor beneficiary</b>: paid to the <b>tutor</b> (supervised above $40,000); the insurer notifies the Public Curator 15 days before paying. A trust avoids this.</li>
+</ul>
+<div class="ex"><b>Cases:</b>
+<ul>
+  <li>Mia divorced two years ago and never changed the designation of her ex-husband. At her death, his designation has <b>lapsed</b>: the proceeds go to her contingent beneficiary, or to her succession if she named none.</li>
+  <li>Raj and his wife (his only named beneficiary) die together in an accident and it can't be determined who died first. Raj is deemed to have survived her, so the proceeds go to <b>Raj's contingent beneficiary</b> (or his succession), not to his wife's heirs.</li>
+</ul></div>
+
+<h3>5. Settlement options</h3>
+<p>The death benefit doesn't have to be paid as a lump sum. The policyholder (before death) or the beneficiary (at the claim) can choose:</p>
 <table>
-  <tr><th>Option</th><th>How proceeds are paid</th></tr>
-  <tr><td>Lump sum</td><td>All at once (most common)</td></tr>
-  <tr><td>Instalments for a fixed period or fixed amount</td><td>Regular payments until the period ends or the money runs out</td></tr>
-  <tr><td>Life income (annuity)</td><td>Payments for the beneficiary's life, possibly with a guaranteed period</td></tr>
-  <tr><td>Interest option</td><td>The insurer holds the proceeds and pays interest; the principal is paid later</td></tr>
+  <tr><th>Option</th><th>How it's paid</th><th>Tax</th></tr>
+  <tr><td><b>Lump sum</b></td><td>All at once</td><td>Tax-free</td></tr>
+  <tr><td><b>Interest option</b></td><td>The insurer keeps the proceeds and pays interest; the capital is paid later</td><td>Capital tax-free; the <b>interest is taxable</b> to the beneficiary</td></tr>
+  <tr><td><b>Instalments</b> for a fixed period or a fixed amount</td><td>Regular payments until the money (with interest) runs out</td><td>Interest portion taxable</td></tr>
+  <tr><td><b>Life income</b> (life annuity), often with a <b>guaranteed period</b> (e.g. 10 years)</td><td>Payments for the beneficiary's lifetime; if they die during the guaranteed period, payments continue to a contingent payee</td><td>Interest portion taxable (often spread evenly as a prescribed annuity)</td></tr>
 </table>
-<p>The death benefit itself is tax-free; interest earned after death under an instalment or interest option is taxable to the beneficiary.</p>
+<p>A settlement option suits a beneficiary who might spend a lump sum too quickly or who wants a guaranteed income.</p>
 
-<h3>5. Claims</h3>
+<h3>6. Paying a death claim</h3>
+<ol>
+  <li>The beneficiary or liquidator gives <b>notice</b> to the insurer (often through the representative).</li>
+  <li>They provide the <b>proof</b> required:
+    <ul>
+      <li>the <b>claimant's statement</b> (claim form);</li>
+      <li><b>proof of death</b>: a death certificate or the funeral director's statement;</li>
+      <li>sometimes proof of age and the policy;</li>
+      <li>for a claim in the <b>first two years</b>, the insurer usually also requests medical records to check the application.</li>
+    </ul></li>
+  <li>The insurer must pay within <b>30 days</b> of receiving the required proof.</li>
+  <li>If there's a dispute, the claimant can complain to the insurer, then ask for the file to be transferred to the AMF, contact the OLHI, or sue (3 years).</li>
+</ol>
+<p>When a person <b>disappears</b>, a court can issue a declaratory judgment of death after <b>7 years</b>, or sooner if death is certain, so the claim can be paid.</p>
+<div class="key"><b>The representative's role at a claim:</b> help the family promptly and with compassion, explain the documents and the settlement options, forward everything without delay, follow up with the insurer, and if there are several policies (group, creditor, QPP death benefit), make sure every claim is made.</div>
+
+<h3>7. Ongoing service</h3>
 <ul>
-  <li>The beneficiary (or executor) submits a <b>claimant's statement</b>, <b>proof of death</b> (death certificate or physician's statement) and identification. The agent helps with the forms.</li>
-  <li>Insurers usually pay promptly once proof is received. Claims within the contestable period, or that look like suicide within two years, may be investigated.</li>
+  <li><b>Regular reviews</b> (for example every year or two): coverage against current needs, beneficiaries, premiums, and performance for UL and par policies.</li>
+  <li><b>Life events</b> that call for a review:
+    <ul>
+      <li>a marriage, civil union or new de facto union;</li>
+      <li>a birth or adoption;</li>
+      <li>a home purchase;</li>
+      <li>a new job or the loss of group coverage;</li>
+      <li>a separation or divorce (the designations!);</li>
+      <li>a business change;</li>
+      <li>retirement;</li>
+      <li>a death in the family.</li>
+    </ul></li>
+  <li><b>Deadlines</b>: term <b>conversion</b> deadlines and renewal premium increases (review a T20 in its 17th or 18th year), GIO option dates, the end of limited-pay periods.</li>
+  <li><b>Administration</b>: address changes, premium payment problems (warn before a lapse), annual statements, and a complete, up-to-date client file.</li>
 </ul>
 
-<h3>6. Ongoing service</h3>
+<div class="key"><b>Chapter 12 checklist</b>
 <ul>
-  <li>Review clients' coverage regularly (e.g. yearly) and at <b>life events</b>: marriage, separation or divorce, births and adoptions, a new home or mortgage, a new business, job changes (loss of group coverage), retirement, and death of a beneficiary.</li>
-  <li>Check beneficiary designations, conversion deadlines on term policies, renewal premiums, UL account values and funding, and whether coverage still matches needs.</li>
-  <li>Keep records of meetings and advice, and keep clients informed of any changes affecting their policies.</li>
-</ul>
-
-<div class="how"><b>How it's tested:</b> elements of a contract and adhesion, applying the grace period (benefit minus overdue premium), reinstatement requirements, the suicide exclusion, absolute vs collateral assignment, revocable vs irrevocable and contingent beneficiaries, common disaster, settlement options, claims documents, and life events that require a review.</div>
-<div class="key"><b>Checklist: you should be able to…</b><ul>
-  <li>Describe the elements of an insurance contract and contract of adhesion.</li>
-  <li>Apply the grace period, reinstatement, incontestability, suicide and misstatement of age provisions.</li>
-  <li>Explain assignments and beneficiary designations, including common disaster.</li>
-  <li>Describe settlement options and the claims process.</li>
-  <li>Describe ongoing service and when a policy review is needed.</li>
+  <li>Contract = policy + application + amendments/riders. Application prevails over unflagged differences; ambiguity favours the client; public order rules.</li>
+  <li>Grace (death → deduct the premium); reinstatement within 2 years; 2-year incontestability (not fraud); suicide exclusion max 2 years; age error → adjust; claims paid within 30 days; prescription 3 years.</li>
+  <li>Absolute assignment (transfers ownership) vs hypothec (secures a debt); notify the insurer; irrevocable beneficiary consent.</li>
+  <li>Divorce → the spouse's designation <b>lapses</b>; simultaneous deaths → the insured survives; predeceased beneficiary → no representation.</li>
+  <li>Settlement options: lump sum, interest (interest taxable), instalments, life income with a guaranteed period.</li>
+  <li>Claim: notice, claimant's statement, proof of death; contestable-period claims are investigated.</li>
+  <li>Service: reviews, life events, conversion deadlines, beneficiary updates.</li>
 </ul></div>
 `;
 
@@ -80,8 +127,8 @@ window.QB_HARD.lqcontract = [
     ["Refund the premiums paid", "Pay the full death benefit", "Pay half the death benefit", "Pay nothing at all"],
     "The suicide exclusion applies for two years from issue: the insurer refunds premiums instead of paying the benefit.", "s"],
   ["Because a life insurance policy is a contract of adhesion, any ambiguous wording is interpreted:",
-    ["In favour of the policyowner", "In favour of the insurer", "By the agent's explanation", "As voiding the contract"],
-    "The insurer drafted the contract, so courts resolve ambiguities against it.", "r"],
+    ["In favour of the client", "In favour of the insurer", "By the agent's explanation", "As voiding the contract"],
+    "The insurer drafted the contract, so doubt is interpreted in favour of the adhering party (the client) and against the insurer.", "r"],
   ["Which documents together form the entire life insurance contract?",
     ["Policy, application and amendments", "The policy wording alone", "The agent's notes and illustration", "The insurer's marketing brochure"],
     "The entire contract clause includes the policy, the application and any amendments or riders.", "r"],
@@ -89,11 +136,11 @@ window.QB_HARD.lqcontract = [
     ["An absolute assignment", "A collateral assignment", "A beneficiary change only", "A settlement option"],
     "An absolute assignment transfers ownership; a collateral assignment only pledges the policy as security.", "s"],
   ["Raj and his wife, the beneficiary of his policy, die together in an accident, and it can't be determined who died first. The proceeds will most likely go to:",
-    ["Raj's contingent beneficiary", "The wife's estate", "The insurer, with no payout", "The province's public guardian"],
-    "In a common disaster, the beneficiary is presumed to have died first, so the proceeds go to the contingent beneficiary or the owner's estate.", "s"],
-  ["Mia divorced two years ago but never changed her policy's revocable beneficiary, her ex-husband. If she dies now, the proceeds most likely go to:",
-    ["Her ex-husband", "Her current estate", "Her children equally", "Her new partner"],
-    "Divorce doesn't automatically revoke a beneficiary designation; reviews after life events prevent this.", "s"],
+    ["Raj's contingent beneficiary", "The wife's succession", "The insurer, with no payout", "The Public Curator"],
+    "Under the Civil Code, when the order of deaths can't be determined, the insured is deemed to have survived the beneficiary, so the proceeds go to the contingent beneficiary or Raj's succession.", "s"],
+  ["Mia, who lives in Québec, divorced two years ago but never changed the designation of her ex-husband as beneficiary. She named no contingent beneficiary. If she dies now, the proceeds most likely go to:",
+    ["Her succession", "Her ex-husband", "Her children equally", "Her new partner"],
+    "Under the Civil Code, divorce makes the designation of the spouse lapse (unless the policyholder confirmed it in writing). With no contingent beneficiary, the proceeds go to her succession. Reviews after life events prevent surprises.", "s"],
   ["A beneficiary chooses to have the death benefit paid as a life income with a 10-year guaranteed period. This is:",
     ["A life income option", "A lump-sum settlement", "An interest-only option", "A policy loan settlement"],
     "Settlement options include lump sum, instalments, life income and interest options.", "r"],
@@ -117,4 +164,93 @@ window.GLOSSARY.push(
   ["Suicide exclusion", "Death by suicide within 2 years of issue or reinstatement: premiums refunded, no death benefit.", "lqcontract"],
   ["Absolute vs collateral assignment", "Permanent transfer of ownership vs pledge of the policy as security for a loan.", "lqcontract"],
   ["Common disaster", "If the life insured and beneficiary die together, the beneficiary is presumed to have died first.", "lqcontract"]
+);
+
+window.QB_HARD.lqcontract.push(
+  ["A $300,000 policy has a $95 monthly premium. The insured dies during the grace period with one premium unpaid and no policy loan. The insurer pays:",
+    ["$299,905", "$300,000", "$299,810", "$300,095"],
+    "Coverage continues during the grace period; the unpaid premium is deducted: 300,000 − 95.", "c"],
+  ["A beneficiary leaves the $200,000 death benefit with the insurer under the interest option and receives $6,000 of interest a year. How is this taxed?",
+    ["The $6,000 is taxable; capital is tax-free", "All of it is tax-free, like the benefit", "The full $200,000 becomes taxable", "Only the capital is taxable at the end"],
+    "The death benefit itself is tax-free; interest earned after death is taxable to the beneficiary.", "c"]
+);
+
+window.DRILLS.lqcontract = [
+  { t: "What the contract is",
+    teach: `<ul><li>Contract = <b>policy + application + amendments/riders/endorsements</b>. Notes, illustrations and brochures aren't part of it.</li>
+<li>Policy differs from application → <b>application prevails</b> unless flagged in writing in a separate document.</li>
+<li><b>Adhesion</b>: ambiguity favours the <b>client</b>; abusive clauses null or reducible.</li>
+<li><b>Public order</b>: no clause can give fewer rights than the Civil Code.</li></ul>`,
+    q: [
+      ["mc", "Which documents form the contract?", ["Policy, application, amendments", "The policy wording alone", "The agent's notes and illustration", "The insurer's brochure"], "The application copy is part of the contract."],
+      ["mc", "Ambiguous policy wording is interpreted:", ["In favour of the client", "In favour of the insurer", "By the agent's explanation", "As voiding the contract"], "Contract of adhesion."],
+      ["tf", "An illustration shown at the sale is part of the insurance contract.", false, "Illustrations aren't part of the contract."],
+      ["fill", "If the policy differs from the application without written notice, the ___ prevails.", "application", ["policy", "illustration", "brochure"], "The insurer must flag differences in a separate document."],
+      ["tf", "An insurer may include a clause giving the beneficiary fewer rights than the Civil Code provides.", false, "Such a clause is without effect."],
+      ["tf", "Riders and amendments signed at delivery form part of the contract.", true, "The contract includes the policy, the application and any amendments, riders and endorsements."],
+    ] },
+  { t: "Standard provisions",
+    teach: `<ul><li>Effective on <b>acceptance</b> (unchanged, premium paid, insurability unchanged).</li>
+<li><b>Grace</b> 30–31 days; death during grace → deduct the premium.</li>
+<li><b>Reinstatement</b> ≤ 2 years, insurable, arrears + loans paid.</li>
+<li><b>Incontestable</b> after 2 years (not fraud; disability starting in first 2 years).</li>
+<li><b>Suicide</b> exclusion ≤ 2 years uninterrupted (increases: own 2 years).</li>
+<li><b>Age</b> error → adjust the sum. Claims paid in <b>30 days</b>. Prescription <b>3 years</b>. <b>10-day</b> review after delivery.</li></ul>`,
+    q: [
+      ["num", "$250,000 policy, $180 monthly premium unpaid; death during the grace period. Benefit (in $)?", 249820, "250,000 − 180."],
+      ["num", "$300,000 policy, $95 premium unpaid; death in grace period. Benefit (in $)?", 299905, "300,000 − 95."],
+      ["mc", "Suicide 14 months after issue, policy with an exclusion clause. The insurer:", ["Refunds the premiums", "Pays in full", "Pays half of the benefit", "Pays nothing at all"], "Within the 2-year exclusion."],
+      ["mc", "A policy lapsed 8 months ago. To reinstate it, the policyholder must:", ["Prove insurability; pay arrears", "Pay one month only", "Buy a brand-new policy instead", "Do nothing; it's automatic"], "Within 2 years of termination."],
+      ["num", "Within how many days of receiving proof must the insurer pay a life claim?", 30, "Civil Code rule."],
+      ["tf", "Reinstatement restarts the two-year contestability period.", true, "For the reinstatement statements."],
+      ["match", "Match each provision with its time limit.", [["Incontestability", "2 years"], ["Prescription to sue", "3 years"], ["Paying a claim after proof", "30 days"], ["Review period after delivery", "10 days"]]],
+    ] },
+  { t: "Ownership and beneficiary events",
+    teach: `<ul><li><b>Absolute assignment</b>: transfers ownership. <b>Hypothec</b>: secures a debt. Notify the insurer; irrevocable beneficiary consent.</li>
+<li>Revocable designation: change in writing any time; send it to the insurer.</li>
+<li>Married spouse outside a will → <b>irrevocable</b> by default.</li>
+<li><b>Divorce</b> → spouse designation <b>lapses</b>.</li>
+<li><b>Predeceased</b> beneficiary → no representation; co-beneficiaries, then contingent, then policyholder/succession.</li>
+<li><b>Simultaneous deaths</b> → insured survives the beneficiary.</li>
+<li>Minor → tutor; Public Curator notified 15 days before payment.</li></ul>`,
+    q: [
+      ["mc", "Mia divorced two years ago and never changed her designation of her ex-husband. At her death, the proceeds go to:", ["Her contingent beneficiary", "Her ex-husband", "Her ex-husband's succession", "The Public Curator"], "Divorce made the designation lapse."],
+      ["mc", "Raj and his wife (only beneficiary) die together; order unknown. Proceeds go to:", ["Raj's contingent beneficiary", "The wife's succession", "The insurer keeps them all", "The Public Curator's office"], "Raj is deemed to have survived her."],
+      ["mc", "A client wants to give his policy permanently to his adult daughter. This needs:", ["An absolute assignment", "A hypothec", "A beneficiary change only", "A settlement option"], "Ownership transfers."],
+      ["tf", "A legal separation (from bed and board) makes the spouse's designation lapse.", false, "Only divorce, nullity, or dissolution/nullity of a civil union."],
+      ["fill", "Before paying a death benefit to a minor in Québec, the insurer notifies the Public ___.", "Curator", ["Trustee", "Notary", "Syndic"], "15 days before payment."],
+      ["tf", "An insurer that pays the last beneficiary it knew of in good faith is discharged, even if a later will named someone else.", true, "That's why changes should be sent to the insurer."],
+    ] },
+  { t: "Settlement options and claims",
+    teach: `<ul><li>Options: <b>lump sum</b> (tax-free), <b>interest option</b> (interest taxable), <b>instalments</b> (fixed period or amount), <b>life income</b> with a guaranteed period.</li>
+<li>Claim: notice, <b>claimant's statement</b>, <b>proof of death</b>; claims in the first 2 years are investigated.</li>
+<li>Payment within <b>30 days</b> of proof; disputes → insurer, AMF, OLHI, courts (3 years).</li>
+<li>Missing person: declaratory judgment of death after <b>7 years</b>.</li></ul>`,
+    q: [
+      ["mc", "A beneficiary takes a life income with a 10-year guaranteed period. This is:", ["A life income option", "A lump sum", "An interest-only option", "A loan settlement"], "Payments for life, guaranteed for at least 10 years."],
+      ["mc", "Under the interest option, the interest paid after death is:", ["Taxable to the beneficiary", "Tax-free", "Taxed in the insured's succession", "Never paid"], "Only the death benefit itself is tax-free."],
+      ["mc", "To make a death claim, the beneficiary usually provides:", ["Proof of death, claim form", "The original application", "The agent's licence number", "Two years of tax returns"], "The claimant's statement and proof of death."],
+      ["tf", "A claim made 15 months after issue may lead the insurer to review the insured's medical records.", true, "Within the contestable period, insurers check the application."],
+      ["num", "After how many years of absence can a court declare a missing person dead?", 7, "Or sooner if death is certain."],
+      ["fill", "A beneficiary who might spend a lump sum too quickly may prefer a ___ option.", "settlement|life income|instalment", ["dividend", "conversion", "reinstatement"], "Regular payments instead of one sum."],
+    ] },
+  { t: "Ongoing service",
+    teach: `<ul><li>Regular reviews: coverage vs needs, beneficiaries, premiums, UL/par performance.</li>
+<li>Life events: unions, births, home purchase, job/group change, <b>divorce</b>, business change, retirement, deaths.</li>
+<li>Deadlines: <b>conversion</b> and renewal (review a T20 around year 17–18), GIO dates, end of limited-pay.</li>
+<li>Admin: addresses, payment problems (warn before lapse), statements, complete file.</li>
+<li>At a claim: help promptly; check every policy (group, creditor, QPP death benefit).</li></ul>`,
+    q: [
+      ["mc", "In year 18 of a client's T20, the most important item to discuss is:", ["Conversion and renewal cost", "The dividend scale", "Adding paid-up additions", "Switching to non-par"], "Term ends soon; conversion may expire."],
+      ["mc", "Which event most clearly calls for a review?", ["Birth of a child", "New email address", "New car colour", "A tax refund"], "Needs and beneficiaries change."],
+      ["tf", "After a client's divorce, the representative should review the beneficiary designations.", true, "The ex-spouse's designation lapsed; new wishes must be recorded."],
+      ["fill", "At a death claim, the representative should check every policy, including group coverage and the QPP ___ benefit.", "death", ["orphan", "survivor", "retirement"], "$2,500 lump sum."],
+      ["tf", "Once a policy is issued, the representative has no further obligations to the client.", false, "Diligence and service continue."],
+      ["match", "Match each item with when to review it.", [["T20 conversion deadline", "Around year 17–18"], ["GIO option date", "Before it expires"], ["Beneficiary after divorce", "Right after the divorce"]]],
+    ] },
+];
+
+window.GLOSSARY.push(
+  ["Absolute assignment (cession)", "Transfer of all rights in a policy to a new policyholder; must be notified to the insurer.", "lqcontract"],
+  ["Settlement options", "Ways a death benefit can be paid other than a lump sum: interest option, instalments, life income with a guaranteed period.", "lqcontract"]
 );

@@ -1,73 +1,128 @@
-// LLQP · Life Insurance module · Chapter 9: Application and Underwriting.
-window.NOTES = window.NOTES || {}; window.QB_HARD = window.QB_HARD || {}; window.GLOSSARY = window.GLOSSARY || [];
+// AMF (LLQP, Civil Code version) · Life Insurance module · Chapter 9: Application and Underwriting.
+window.NOTES = window.NOTES || {}; window.QB_HARD = window.QB_HARD || {}; window.GLOSSARY = window.GLOSSARY || []; window.DRILLS = window.DRILLS || {};
 
 window.NOTES.lqunder = `
-<p class="syl">LLQP · Life Insurance module · Chapter 9 of 12 · Application and Underwriting</p>
-<p>Before issuing a policy, the insurer decides whether to accept the risk and at what price. This chapter covers the application and the agent's responsibilities, temporary insurance while the application is processed, the underwriting process and its information sources, risk classes and ratings, simplified and guaranteed issue products, misrepresentation, and policy delivery.</p>
+<p class="syl">AMF · Life Insurance exam · Chapter 9 of 12 · Application and Underwriting</p>
+<p>Between the needs analysis and the policy, there's the application and the insurer's underwriting. This is where a representative's mistakes most often cost a client their coverage: a health condition left off the application, coverage assumed before it existed, or a counter-offer delivered without explanation. This chapter covers how to complete an application, temporary insurance, what underwriters look at and where they get it, risk classes and ratings (with calculations), special issue products, and what happens at issue and delivery under the Civil Code.</p>
 
-<h3>1. The application <span class="hot">Highly tested</span></h3>
+<h3>1. Completing the application <span class="hot">Highly tested</span></h3>
+<p>The <b>application</b> (proposal) is the client's offer to the insurer, and it becomes part of the contract. It usually has:</p>
 <ul>
-  <li>The application records the owner, life insured, beneficiaries, coverage requested, and the life insured's health, lifestyle and financial details. It's signed by the applicant (owner) and the life insured, and it <b>becomes part of the contract</b>.</li>
-  <li>Insurance is a contract of <b>utmost good faith</b>: the applicant must disclose all <b>material facts</b> (facts that would affect the insurer's decision or price), whether or not asked precisely.</li>
-  <li><b>Agent's duties</b>: ask every question as written, record the answers exactly as given (never answer on the client's behalf or "tidy up" answers), make sure the client understands the questions, and report anything relevant in the <b>agent's report</b> (relationship with the client, purpose of the coverage, observations, whether existing coverage is being replaced).</li>
+  <li><b>Part 1, personal and policy information</b>: the insured, the policyholder, beneficiaries (and subrogated policyholder), the plan, amount, riders, premium mode, and existing and replaced insurance.</li>
+  <li><b>Part 2, health and lifestyle questions</b>: answered by the insured, sometimes in a tele-interview or with a paramedical examiner.</li>
+  <li><b>Declarations and consents</b>: the authorization to collect health information from doctors, hospitals and the MIB, consent to tests (including HIV), and the privacy notice and <b>express consent</b> for health information (Law 25).</li>
+  <li><b>Signatures</b> of the client and of the insured, if they're different people (the insured's consent may also be needed for insurable interest).</li>
+  <li><b>The representative's report</b>: how long you've known the client, the purpose and financial justification of the coverage, whether a <b>replacement</b> is involved, and anything the underwriter should know.</li>
+</ul>
+<p><b>Rules for the representative:</b></p>
+<ul>
+  <li>Do the <b>needs analysis</b> first; if a policy is being replaced, complete the <b>Notice of Replacement</b> before or with the application.</li>
+  <li><b>Read every question</b> to the client and record the answers <b>exactly as given</b>. Never answer for them, suggest an answer, or omit something they said ("just put no" is never acceptable).</li>
+  <li>Never have the client sign a <b>blank or incomplete</b> application; have changes <b>initialled</b>; never sign for anyone.</li>
+  <li>Explain the client's <b>duty to disclose</b> and what happens if they don't: the insurer can annul the policy, even for an unrelated death, within two years, and at any time for fraud.</li>
+  <li>Give the client the required documents (privacy notice, temporary insurance terms) and forward the application and premium <b>promptly</b>.</li>
 </ul>
 
-<h3>2. Temporary insurance while the application is processed</h3>
+<h3>2. Coverage while the application is processed</h3>
+<p>Under the Civil Code, individual life insurance takes effect when the insurer <b>accepts</b> the application, if it's accepted unchanged, the first premium is paid and the insured's insurability hasn't changed. Underwriting can take weeks, so insurers offer interim coverage when the <b>first premium is paid with the application</b>:</p>
 <ul>
-  <li>If the first premium is paid with the application, the insurer usually provides a <b>temporary insurance agreement</b> (TIA, or conditional receipt): coverage starts immediately, up to a maximum amount, while the application is underwritten.</li>
-  <li>Conditions apply: the answers must be true, and coverage may depend on the person being insurable under the insurer's rules. Coverage ends when the policy is issued, declined, or after a set period.</li>
-  <li>Without a TIA, coverage generally starts only once the policy is delivered and the first premium is paid while the life insured is in good health.</li>
+  <li><b>Temporary insurance agreement</b> (receipt): coverage starts immediately, up to a limit (for example the lesser of the amount applied for and $500,000), subject to the receipt's conditions. Typical conditions: the applicant isn't under treatment, hasn't been advised to see a doctor, and answers some eligibility questions "no". It ends when the policy is issued, declined, or after a set number of days.</li>
+  <li><b>Conditional receipt</b>: coverage applies only if the insurer would have accepted the applicant as applied for.</li>
 </ul>
+<div class="ex"><b>Example:</b> Élise pays her first premium with her application and receives a temporary insurance agreement. She dies in a car accident two weeks later, before underwriting is finished. If she met the receipt's conditions, the insurer pays up to the receipt's limit. Without a premium paid, or if she didn't meet the conditions, nothing is payable.</div>
 
-<h3>3. Underwriting: information sources</h3>
+<h3>3. What underwriters assess and where the information comes from <span class="hot">Highly tested</span></h3>
+<p><b>Risk factors:</b></p>
+<ul>
+  <li><b>Age and sex.</b></li>
+  <li><b>Health</b>: current and past conditions, medications, test results.</li>
+  <li><b>Family history</b>: heart disease or cancer in parents or siblings before 60.</li>
+  <li><b>Build</b> (height and weight, body mass index).</li>
+  <li><b>Tobacco and nicotine use</b>, including vaping, cigars and nicotine replacement, usually within the last 12 months.</li>
+  <li><b>Alcohol and drug use.</b></li>
+  <li><b>Occupation</b>: hazardous jobs such as mining or commercial fishing.</li>
+  <li><b>Avocations</b>: private flying, scuba, racing, mountaineering.</li>
+  <li><b>Driving record.</b></li>
+  <li><b>Foreign travel or residence.</b></li>
+  <li><b>Financial</b> justification: the coverage must be reasonable for the client's income, net worth or business need.</li>
+</ul>
 <table>
-  <tr><th>Source</th><th>What it provides</th></tr>
-  <tr><td>Application and tele-interview</td><td>Health, lifestyle, occupation, hobbies, travel, family history</td></tr>
-  <tr><td>Paramedical or medical exam, blood and urine tests</td><td>Measurements and tests, required above <b>non-medical limits</b> (set by age and amount)</td></tr>
-  <tr><td><b>Attending physician's statement (APS)</b></td><td>Report from the client's doctor about past or current conditions</td></tr>
-  <tr><td><b>MIB</b> (formerly Medical Information Bureau)</td><td>Coded information from previous applications to member insurers, used to detect omissions or fraud; requires the applicant's authorization</td></tr>
-  <tr><td>Inspection report, motor vehicle record</td><td>Lifestyle, driving history</td></tr>
-  <tr><td>Financial questionnaire, statements</td><td>Justifies the amount: coverage must match income, net worth or business value (to prevent over-insurance)</td></tr>
+  <tr><th>Source</th><th>What it gives</th></tr>
+  <tr><td><b>Application</b> and tele-interview</td><td>The client's own answers: the foundation</td></tr>
+  <tr><td><b>Paramedical or medical exam</b></td><td>Measurements, blood pressure, blood and urine tests (to detect, for example, nicotine, diabetes or kidney problems)</td></tr>
+  <tr><td><b>Attending physician's statement</b> (APS)</td><td>Report from the applicant's own doctor about past and current conditions</td></tr>
+  <tr><td><b>MIB</b> (Medical Information Bureau)</td><td>Coded information that member insurers report about health conditions found in earlier applications, used to detect <b>omissions or fraud</b>. It can't be the sole reason for a decline; the client can request their MIB file</td></tr>
+  <tr><td><b>Inspection report</b></td><td>Interview by a third party about lifestyle, occupation and finances</td></tr>
+  <tr><td>Motor vehicle record, prescription history</td><td>Driving offences; medications that reveal conditions</td></tr>
+  <tr><td>Questionnaires</td><td>Aviation, avocation, foreign travel, alcohol, financial</td></tr>
+  <tr><td>Financial statements and tax returns</td><td>Justify large amounts, especially business coverage</td></tr>
 </table>
-<p>Underwriting factors: age, sex, smoking or nicotine use, build (height and weight), personal and family medical history, occupation, hazardous hobbies (aviation, scuba, motor racing), driving record, travel and residence, and finances.</p>
+<p>The evidence required grows with the <b>amount</b> and the <b>age</b>. Small amounts for young applicants may need only the application and a tele-interview (<b>accelerated</b> or electronic underwriting); large amounts at older ages need exams, blood tests, an APS and financial evidence.</p>
+<p><b>Genetic tests:</b> under the federal <b>Genetic Non-Discrimination Act</b>, an insurer can't require anyone to take a genetic test, or to disclose the results of one, as a condition of providing insurance.</p>
 
 <h3>4. Risk classes and ratings <span class="hot">Highly tested</span></h3>
 <table>
-  <tr><th>Outcome</th><th>Meaning</th></tr>
-  <tr><td><b>Preferred</b></td><td>Better than average risk (e.g. excellent health, non-smoker): lower premiums</td></tr>
-  <tr><td><b>Standard</b></td><td>Average risk: standard premiums</td></tr>
-  <tr><td><b>Substandard (rated)</b></td><td>Higher risk: <b>table ratings</b> (e.g. +25% of the standard premium per table) for health conditions, or a <b>flat extra</b> (e.g. $5 per $1,000 of coverage) for temporary or occupational/hobby risks. An <b>exclusion</b> (e.g. for aviation deaths) may be used instead</td></tr>
-  <tr><td><b>Postponed</b></td><td>Decision deferred (e.g. pending recovery or test results)</td></tr>
-  <tr><td><b>Declined</b></td><td>Risk not accepted</td></tr>
+  <tr><th>Class</th><th>Meaning</th></tr>
+  <tr><td><b>Preferred</b> (super preferred)</td><td>Better than average: excellent health, ideal build, no tobacco, good family history. Lowest premiums.</td></tr>
+  <tr><td><b>Standard</b></td><td>Average risk, standard premiums (smoker and non-smoker rates differ)</td></tr>
+  <tr><td><b>Substandard</b> (rated)</td><td>Higher risk; accepted with an extra premium or special terms</td></tr>
+  <tr><td><b>Postponed</b></td><td>Decision delayed (for example recent surgery, pregnancy complications, a recent cancer)</td></tr>
+  <tr><td><b>Declined</b></td><td>Too risky to insure at any price</td></tr>
 </table>
-<div class="ex"><b>Example:</b> the standard premium for $300,000 is $1,200 a year. With a Table 4 rating at 25% per table, the premium is 1,200 × (1 + 4 × 25%) = <b>$2,400</b>. If instead the client is a private pilot charged a flat extra of $5 per $1,000: 5 × 300 = $1,500 extra, for a total of <b>$2,700</b>.</div>
+<p>Ways to accept a substandard risk:</p>
 <ul>
-  <li><b>Simplified issue</b>: a few health questions, no medical exam; higher premiums and lower maximum amounts.</li>
-  <li><b>Guaranteed issue</b>: no health questions; much higher premiums, low maximums, and usually a <b>limited death benefit</b> in the first two years (e.g. only a refund of premiums for death from illness).</li>
+  <li><b>Table rating</b>: each table adds a percentage to the standard premium, often <b>25% per table</b> (Table 2 = +50%, Table 4 = +100%). Used for <b>health</b> impairments such as diabetes or heart disease.</li>
+  <li><b>Flat extra</b>: a fixed amount per $1,000 of coverage (for example $5 per $1,000), permanent or temporary. Used for <b>occupations, avocations</b> or conditions with a temporary higher risk.</li>
+  <li><b>Exclusion</b>: coverage excludes a specific risk (for example death while piloting a private plane). Not every insurer or product allows them.</li>
+  <li><b>Modified coverage</b>: a different plan, a lower amount, or a graded death benefit.</li>
 </ul>
+<div class="calc"><b>Rating calculations.</b> Standard premium $1,200 a year for $300,000.<br>
+• <b>Table 4</b> at 25% per table: 1,200 × (1 + 4 × 0.25) = <b>$2,400</b>.<br>
+• <b>Flat extra</b> of $5 per $1,000: 5 × 300 = 1,500; total = 1,200 + 1,500 = <b>$2,700</b>.<br>
+• <b>Both</b> (Table 2 and the $5 flat extra): 1,200 × 1.5 + 1,500 = <b>$3,300</b>.</div>
 
-<h3>5. Misrepresentation and the contestable period <span class="hot">Highly tested</span></h3>
+<h3>5. Simplified and guaranteed issue</h3>
 <ul>
-  <li>For <b>two years</b> after the policy is issued (or reinstated), the insurer can <b>contest</b> it and void the contract for a <b>material misrepresentation</b> or failure to disclose, even if innocent. After two years, the policy is generally incontestable, <b>except for fraud</b>, which can void it at any time.</li>
-  <li>If a claim is denied for misrepresentation, the insurer usually refunds the premiums.</li>
-  <li>A <b>misstatement of age</b> doesn't void the policy: the benefit is <b>adjusted</b> to what the premiums paid would have bought at the correct age.</li>
-  <li>Smoking status is material: a non-smoker rate obtained by hiding smoking can lead to the policy being voided within the contestable period.</li>
+  <li><b>Simplified issue</b>: a few yes/no health questions, no exam. Faster, but premiums are higher and amounts limited.</li>
+  <li><b>Guaranteed issue</b>: no health questions; anyone within the age range is accepted. Amounts are small (for example $25,000), premiums are high, and there's usually a <b>limited death benefit in the first two years</b> (only a refund of premiums, often with interest, unless the death is accidental). Used for final expenses by people who can't qualify otherwise.</li>
 </ul>
+<p>Always try full underwriting first when the client might qualify: fully underwritten coverage costs far less.</p>
 
-<h3>6. Issue and delivery</h3>
+<h3>6. Misrepresentation and the contestable period</h3>
 <ul>
-  <li>The agent delivers the policy, explains it (including any ratings, exclusions or amendments, which the client should sign), and obtains a signed <b>delivery receipt</b>. If the life insured's health has changed since the application, the insurer may require a <b>declaration of good health</b> before coverage takes effect.</li>
-  <li>The client has a <b>10-day rescission right</b> after receiving the policy (CLHIA guideline): they can cancel for a refund of premiums.</li>
-  <li>Premiums collected by the agent are held <b>in trust</b> for the insurer.</li>
+  <li>The client and insured must disclose all facts they know that would <b>materially influence</b> the insurer.</li>
+  <li>A material misrepresentation or concealment lets the insurer <b>annul</b> the contract, even for an unrelated death, as long as the insurance hasn't been in force for <b>two years</b>; with <b>fraud</b>, at any time.</li>
+  <li>A <b>misstatement of age</b> doesn't annul the contract: the sum insured is adjusted to what the premium paid would have bought.</li>
 </ul>
+<div class="calc"><b>Age example.</b> A $200,000 policy was issued at a $900 premium for a stated age of 40. At the true age of 43 the premium would have been $1,000. Death benefit = 200,000 × 900 ÷ 1,000 = <b>$180,000</b>.</div>
 
-<div class="how"><b>How it's tested:</b> the agent's duties when completing the application, how a temporary insurance agreement works, information sources (APS, MIB), preferred vs standard vs rated, calculating table ratings and flat extras, simplified and guaranteed issue, the two-year contestable period, fraud, misstatement of age, and delivery requirements.</div>
-<div class="key"><b>Checklist: you should be able to…</b><ul>
-  <li>Describe the application, utmost good faith and the agent's responsibilities.</li>
-  <li>Explain temporary insurance agreements.</li>
-  <li>Describe underwriting sources and factors.</li>
-  <li>Calculate table ratings and flat extras, and describe simplified and guaranteed issue.</li>
-  <li>Explain misrepresentation, the contestable period, misstatement of age and policy delivery.</li>
+<h3>7. The insurer's decision, issue and delivery <span class="hot">Highly tested</span></h3>
+<ul>
+  <li>The insurer <b>accepts as applied for</b>, <b>accepts with modifications</b> (rating, exclusion, different amount or plan), <b>postpones</b> or <b>declines</b>.</li>
+  <li>An acceptance with modifications is a <b>counter-offer</b>: coverage starts only when the client accepts it, usually by signing an <b>amendment</b> at delivery.</li>
+  <li>If the policy delivered <b>differs from the application</b>, the application prevails unless the insurer pointed out the differences in writing in a separate document.</li>
+  <li><b>Health changes before acceptance</b>: if the insured's insurability changed between the application and the acceptance (a new diagnosis, for example), coverage doesn't take effect as applied for. The client must disclose the change, and the insurer may require a statement of insurability.</li>
+</ul>
+<p><b>At delivery, the representative should:</b></p>
+<ol>
+  <li>explain the policy, including riders, <b>exclusions</b>, ratings and any amendment, and have the amendment signed;</li>
+  <li>collect the first premium if it wasn't paid and set up payment;</li>
+  <li>review the beneficiary designation. A <b>married or civil union spouse</b> named outside a will is irrevocable unless the designation says otherwise; confirm that's what the client wants;</li>
+  <li>get a signed <b>delivery receipt</b> and note everything in the client file;</li>
+  <li>tell the client about the <b>10-day</b> period after receiving the policy during which insurers (following the industry guideline) let them cancel for a full refund of premiums.</li>
+</ol>
+<p>If the insurer <b>declines</b> or rates the client, explain the decision. The insurer's medical director can share the medical reasons with the client's doctor. Explore other insurers, but you must disclose the previous decision on the new application.</p>
+
+<div class="key"><b>Chapter 9 checklist</b>
+<ul>
+  <li>Application = the client's offer and part of the contract. Record answers <b>exactly</b>; no blank forms; changes initialled; consents (MIB, tests, express consent for health information).</li>
+  <li>Temporary insurance needs the <b>first premium</b> with the application, and its conditions met.</li>
+  <li>Sources: application, paramedical, <b>APS</b> (own doctor), <b>MIB</b> (omissions, fraud), inspection report, MVR, questionnaires, financials. More evidence for larger amounts and older ages. No required genetic tests.</li>
+  <li>Classes: preferred, standard, substandard (rated), postponed, declined.</li>
+  <li><b>Table rating</b> (often +25% per table) for health; <b>flat extra</b> per $1,000 for occupation and avocation; exclusions; modified coverage.</li>
+  <li>Guaranteed issue: no questions, small amounts, limited benefit in the first 2 years.</li>
+  <li>2-year rule (absent fraud); age error → adjust the sum.</li>
+  <li>Coverage on <b>acceptance</b> (unchanged, premium paid, no change in insurability). Modifications = counter-offer, amendment signed at delivery. 10-day review period after delivery.</li>
 </ul></div>
 `;
 
@@ -96,21 +151,21 @@ window.QB_HARD.lqunder = [
   ["A non-smoker in excellent health, with an ideal build and no family history of disease, is most likely to be classified as:",
     ["Preferred", "Standard", "Substandard", "Postponed"],
     "Preferred risks are better than average and get lower premiums.", "s"],
-  ["A policy is issued, and 18 months later the insurer discovers the life insured didn't disclose a heart condition. What can the insurer do?",
-    ["Void the policy for misrepresentation", "Nothing, since the policy was issued", "Only raise the premium", "Only reduce the death benefit by half"],
-    "Within the two-year contestable period, a material misrepresentation allows the insurer to void the policy (usually refunding premiums).", "s"],
+  ["A policy is issued, and 18 months later the insurer discovers the insured didn't disclose a heart condition (no fraud). What can the insurer do?",
+    ["Annul the policy for misrepresentation", "Nothing, since the policy was issued", "Only raise the premium", "Only reduce the death benefit by half"],
+    "Within two years of being in force, a material misrepresentation allows the insurer to annul the policy (refunding premiums when there's no fraud).", "s"],
   ["After the two-year contestable period, an insurer can still void a policy for:",
     ["Fraud", "An innocent mistake", "A change in health", "A late premium"],
     "Policies become incontestable after two years except for fraud.", "r"],
-  ["At the death of the life insured, the insurer discovers she stated her age as 40 when she was actually 43. What happens?",
-    ["The benefit is adjusted", "The policy is voided outright", "The claim is paid in full", "Only the premiums are refunded"],
+  ["At the death of the insured, the insurer discovers she stated her age as 40 when she was actually 43. What happens?",
+    ["The benefit is adjusted", "The policy is annulled outright", "The claim is paid in full", "Only the premiums are refunded"],
     "Misstatement of age leads to an adjusted benefit: what the premiums paid would have bought at the correct age.", "s"],
   ["A guaranteed issue life policy typically has:",
     ["A limited death benefit early on", "The lowest premiums available", "A full medical exam", "Unlimited coverage amounts"],
     "With no health questions, insurers limit early death benefits (often a refund of premiums for death from illness in the first two years) and charge more.", "r"],
-  ["Between the application and delivery, the life insured was diagnosed with a serious illness. At delivery, the insurer will most likely require:",
-    ["A declaration of good health", "A new beneficiary designation", "A larger first premium", "Nothing more from the client"],
-    "Coverage usually depends on the life insured's health being unchanged at delivery; changes must be disclosed.", "s"],
+  ["Between signing the application and the insurer's acceptance, the insured was diagnosed with a serious illness. Under the Civil Code, the coverage applied for:",
+    ["Doesn't take effect on acceptance", "Takes effect on acceptance anyway", "Takes effect when it's delivered", "Takes effect if the premium was paid"],
+    "Life coverage takes effect on acceptance only if there was no change in insurability since the application. The change must be disclosed to the insurer.", "s"],
   ["After receiving a new life insurance policy, a client can cancel it for a refund of premiums within:",
     ["10 days", "30 days", "60 days", "2 days"],
     "The CLHIA guideline gives a 10-day rescission period after delivery (or 60 days after issue, if earlier).", "r"],
@@ -122,4 +177,95 @@ window.GLOSSARY.push(
   ["Table rating vs flat extra", "Percentage increase for health risks vs a fixed extra per $1,000 for occupational or hobby risks.", "lqunder"],
   ["Contestable period", "Two years in which the insurer can void a policy for material misrepresentation (fraud: any time).", "lqunder"],
   ["MIB", "Database of coded information from earlier applications used to detect omissions or fraud.", "lqunder"]
+);
+
+window.QB_HARD.lqunder.push(
+  ["Standard premium $1,200 for $300,000. The insurer applies Table 2 (25% per table) and a flat extra of $5 per $1,000. The total premium is:",
+    ["$3,300", "$2,700", "$2,100", "$3,900"],
+    "1,200 × 1.5 = 1,800 (Table 2) + 5 × 300 = 1,500 (flat extra) = 3,300.", "c"],
+  ["An applicant's insurer asks her to take a genetic test before it will issue a policy. Under federal law, this is:",
+    ["Prohibited", "Allowed above $500,000", "Allowed with her consent form", "Required for anyone over 50"],
+    "The Genetic Non-Discrimination Act bars requiring a genetic test, or disclosure of results, as a condition of insurance.", "r"],
+  ["A guaranteed issue policy pays what if the insured dies of illness in its first year?",
+    ["Usually a refund of premiums only", "The full face amount right away", "Half of the face amount", "Nothing at all to anyone"],
+    "Guaranteed issue products usually limit the death benefit in the first two years (except accidental death) to a refund of premiums, often with interest.", "r"]
+);
+
+window.DRILLS.lqunder = [
+  { t: "Completing the application",
+    teach: `<ul><li>Parts: <b>personal/policy info</b>, <b>health/lifestyle</b>, <b>declarations and consents</b> (MIB, tests, express consent for health info), <b>signatures</b>, <b>representative's report</b>.</li>
+<li>Needs analysis first; replacement notice if replacing.</li>
+<li><b>Read every question</b>; record answers <b>exactly</b>; never answer for the client; no <b>blank</b> forms; changes <b>initialled</b>.</li>
+<li>Explain the duty to disclose and the risk of annulment.</li></ul>`,
+    q: [
+      ["mc", "A client asks you to 'just put no' on a health question. You should:", ["Record the true answer", "Write 'no' as asked", "Skip that question", "Answer it yourself instead"], "Answers must be recorded exactly as given, truthfully."],
+      ["tf", "A client may sign the application before the health questions are filled in, to save time.", false, "Never have a client sign a blank or incomplete form."],
+      ["match", "Which part of the application?", [["Beneficiary and plan chosen", "Personal and policy information"], ["Questions about heart problems", "Health and lifestyle questions"], ["Authorization to contact doctors", "Declarations and consents"], ["How long you've known the client", "Representative's report"]]],
+      ["fill", "Changes made on a paper application should be ___ by the client.", "initialled|initialed", ["erased", "ignored", "typed"], "So it's clear the client approved them."],
+      ["tf", "If a policy is being replaced, the replacement notice is completed before or with the application.", true, "That's the Québec rule."],
+      ["mc", "Under Law 25, collecting health information for an application requires:", ["Express consent", "Implied consent", "No consent", "A notary"], "Health information is sensitive."],
+    ] },
+  { t: "Temporary insurance",
+    teach: `<ul><li>Life coverage normally starts on <b>acceptance</b> (unchanged, first premium paid, no change in insurability).</li>
+<li><b>Temporary insurance agreement</b>: coverage now, up to a limit, if the <b>first premium is paid with the application</b> and the receipt's conditions are met; ends at issue, decline or after set days.</li>
+<li><b>Conditional receipt</b>: coverage only if the insurer would have accepted as applied for.</li></ul>`,
+    q: [
+      ["tf", "A temporary insurance agreement usually requires the first premium to be paid with the application.", true, "No premium, no interim coverage."],
+      ["mc", "Élise paid with her application, got a temporary agreement and met its conditions. She dies in an accident before issue. Result:", ["The insurer pays up to the limit", "Nothing until the policy is issued", "Only her premium is refunded", "The representative pays"], "Interim coverage applies under the receipt's terms."],
+      ["fill", "A receipt giving coverage only if the applicant would have been accepted as applied for is a ___ receipt.", "conditional", ["temporary", "binding", "final"], "Coverage depends on insurability."],
+      ["tf", "Temporary insurance continues indefinitely until the client cancels.", false, "It ends at issue, decline or after a set number of days."],
+      ["tf", "If no premium was paid with the application, a temporary insurance agreement doesn't apply.", true, "Interim coverage depends on the first premium being paid with the application."],
+      ["mc", "Under the Civil Code, individual life coverage normally starts when:", ["The insurer accepts it", "The application is signed", "The policy is mailed", "The medical exam is done"], "If accepted unchanged, premium paid and no change in insurability."],
+    ] },
+  { t: "Underwriting factors and sources",
+    teach: `<ul><li>Factors: age, sex, health, family history, build, <b>nicotine</b> (incl. vaping, 12 months), alcohol/drugs, <b>occupation</b>, <b>avocations</b>, driving, travel, <b>financial justification</b>.</li>
+<li>Sources: application, paramedical, <b>APS</b> (own doctor), <b>MIB</b> (detect omissions/fraud; not sole reason to decline; client can see file), inspection report, MVR, Rx history, questionnaires, financials.</li>
+<li>More evidence for <b>higher amounts and older ages</b>; accelerated underwriting for small amounts.</li>
+<li><b>Genetic Non-Discrimination Act</b>: no required genetic tests or results.</li></ul>`,
+    q: [
+      ["match", "Match each source with what it gives.", [["Attending physician's statement", "Report from the applicant's own doctor"], ["MIB", "Coded info to detect omissions"], ["Inspection report", "Third-party interview on lifestyle"], ["Paramedical exam", "Blood, urine and measurements"]]],
+      ["mc", "Why do insurers check MIB records?", ["To detect omissions or fraud", "To verify the client's income", "To set commissions", "To check driving"], "MIB shares coded health information among member insurers."],
+      ["tf", "An insurer may require a genetic test before issuing a policy.", false, "The Genetic Non-Discrimination Act prohibits it."],
+      ["fill", "The coverage requested must be reasonable for the client's income or business need: that's ___ justification.", "financial", ["medical", "legal", "actuarial"], "Over-insurance raises moral hazard."],
+      ["tf", "Vaping usually counts as nicotine use for smoker rates.", true, "Most insurers treat any nicotine use in the last 12 months as smoking."],
+      ["mc", "Which usually requires the most evidence?", ["$2M at age 60", "$100,000 at 25", "$250,000 at 30", "$50,000 at 40"], "Evidence grows with amount and age."],
+    ] },
+  { t: "Risk classes and ratings",
+    teach: `<ul><li>Classes: <b>preferred</b>, <b>standard</b>, <b>substandard</b> (rated), <b>postponed</b>, <b>declined</b>.</li>
+<li><b>Table rating</b> for health: often <b>+25% per table</b> (Table 4 = +100%).</li>
+<li><b>Flat extra</b> per $1,000 for occupation/avocation (temporary or permanent).</li>
+<li><b>Exclusions</b>; modified coverage.</li>
+<li><b>Simplified issue</b> (few questions) and <b>guaranteed issue</b> (none; small; limited benefit in first 2 years).</li></ul>`,
+    q: [
+      ["num", "Standard premium $1,200; Table 4 at 25% per table. Rated premium (in $)?", 2400, "1,200 × 2."],
+      ["num", "Standard $1,200 for $300,000 plus a $5 per $1,000 flat extra. Total (in $)?", 2700, "1,200 + 1,500."],
+      ["num", "Standard $1,200 for $300,000; Table 2 plus $5 per $1,000 flat extra. Total (in $)?", 3300, "1,800 + 1,500."],
+      ["mc", "A private pilot is most likely charged:", ["A flat extra", "A table rating", "A lower premium", "Nothing extra"], "Flat extras suit avocation risks."],
+      ["mc", "A non-smoker in excellent health, ideal build, good family history is likely:", ["Preferred", "Standard", "Substandard", "Postponed"], "Better-than-average risk."],
+      ["tf", "Guaranteed issue policies usually pay the full face amount for a death from illness in year one.", false, "They usually refund premiums only in the first two years (except accidents)."],
+      ["fill", "A decision delayed because of recent surgery is ___.", "postponed", ["declined", "rated", "standard"], "The insurer reconsiders later."],
+    ] },
+  { t: "Misrepresentation, issue and delivery",
+    teach: `<ul><li>Material misrepresentation → annulment within <b>2 years</b> (absent fraud), even if death is unrelated; fraud → any time.</li>
+<li>Age error → <b>adjust the sum</b>: sum × premium paid ÷ correct premium.</li>
+<li>Decision: accept, accept with changes (<b>counter-offer</b>), postpone, decline.</li>
+<li>Policy differs from application → <b>application prevails</b> unless flagged in writing.</li>
+<li>Delivery: explain exclusions/ratings, sign amendments, collect premium, review beneficiaries (married spouse irrevocable by default), <b>delivery receipt</b>, <b>10-day</b> review period.</li></ul>`,
+    q: [
+      ["num", "$200,000 policy, premium $900 at stated age 40; correct premium at true age 43 is $1,000. Death benefit (in $)?", 180000, "200,000 × 900 ÷ 1,000."],
+      ["mc", "18 months after issue, the insurer finds an undisclosed heart condition (no fraud). It can:", ["Annul for misrepresentation", "Do nothing", "Only raise the premium", "Only halve the death benefit paid"], "Within two years."],
+      ["mc", "After the two-year period, an insurer can still annul for:", ["Fraud", "An innocent mistake", "A change in health", "A late premium"], "Fraud has no time limit."],
+      ["tf", "An acceptance with a rating starts coverage only once the client accepts the change.", true, "It's a counter-offer."],
+      ["num", "Most insurers let a client cancel a new policy for a full refund within how many days of receiving it?", 10, "The industry's 10-day review period."],
+      ["fill", "At delivery, the client signs a delivery ___ that goes in the file.", "receipt", ["mandate", "notice", "hypothec"], "It proves the policy and explanations were given."],
+      ["tf", "Between application and acceptance, the insured was diagnosed with cancer. Coverage still takes effect as applied for on acceptance.", false, "One condition is no change in insurability since the application."],
+    ] },
+];
+
+window.GLOSSARY.push(
+  ["Temporary insurance agreement", "Interim coverage, up to a limit, when the first premium is paid with the application and the receipt's conditions are met.", "lqunder"],
+  ["Table rating", "Extra premium for health impairments, often 25% of the standard premium per table.", "lqunder"],
+  ["Flat extra", "Fixed extra premium per $1,000 of coverage, often for hazardous occupations or avocations.", "lqunder"],
+  ["MIB", "Medical Information Bureau: coded health information shared by member insurers to detect omissions or fraud.", "lqunder"],
+  ["Guaranteed issue", "Coverage with no health questions; small amounts, high premiums, limited death benefit in the first two years.", "lqunder"]
 );
