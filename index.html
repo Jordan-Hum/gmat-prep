@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exam Prep</title>
-  <meta name="description" content="Practice questions, study notes, flashcards and timed mock exams for the CIRO exams, CFA Levels I and II, and the LLQP insurance licence.">
+  <meta name="description" content="Practice questions, study notes, flashcards, Learn-mode drills and timed mock exams for the CIRO exams, CFA Levels I and II, and the AMF insurance of persons exams (Québec).">
   <meta name="theme-color" content="#c8102e">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
   <link rel="stylesheet" href="css/style.css">
@@ -18,10 +18,11 @@
         <button data-t="rse" title="Retail Securities Exam">RSE</button>
         <button data-t="cfa1" title="CFA Program Level I">CFA L1</button>
         <button data-t="cfa2" title="CFA Program Level II">CFA L2</button>
-        <button data-t="llqp" title="Life Licence Qualification Program (insurance licence)">LLQP</button>
+        <button data-t="llqp" title="Insurance of persons certificate: AMF exams (Québec)">AMF</button>
       </div>
       <nav class="nav" id="nav">
         <a href="#/" data-r="home">Home</a>
+        <a href="#/learn" data-r="learn" hidden>🦉 Learn</a>
         <a href="#/notes" data-r="notes">Study Notes</a>
         <a href="#/practice" data-r="practice">Practice</a>
         <a href="#/exam" data-r="exam">Mock Exam</a>
@@ -185,11 +186,13 @@
   <script src="js/llqp/lqsegcontract.js"></script>
   <script src="js/llqp/lqanncontract.js"></script>
   <script src="js/llqp/lqgrouppen.js"></script>
-  <script src="js/llqp/lqlaw.js"></script>
-  <script src="js/llqp/lqethics.js"></script>
-  <script src="js/llqp/lqreg.js"></script>
-  <script src="js/llqp/lqcompliance.js"></script>
+  <script src="js/llqp/lqqlaw.js"></script>
+  <script src="js/llqp/lqqcontract.js"></script>
+  <script src="js/llqp/lqqbenef.js"></script>
+  <script src="js/llqp/lqqreg.js"></script>
+  <script src="js/llqp/lqqethics.js"></script>
   <!-- /LLQP lessons -->
+  <script src="js/learn.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

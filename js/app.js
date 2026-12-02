@@ -56,7 +56,7 @@
     return fresh();
   }
   function fresh() {
-    return { q: {}, exams: [], cards: {}, read: {}, dates: Object.assign({}, DEFAULT_DATES), track: "cire", session: null };
+    return { q: {}, exams: [], cards: {}, read: {}, learn: {}, dates: Object.assign({}, DEFAULT_DATES), track: "cire", session: null };
   }
   // CFA Level I used to have one topic per topic area; it now has one per learning module (each topic
   // names its old area in `legacy`). Questions kept their text, so answers saved under the old ids move over.
@@ -291,6 +291,8 @@
         <div class="row mt">${lp.next ? `<a class="btn primary small" href="#/notes/${lp.next.id}">${lp.done ? "Continue" : "Start"}: ${esc(lp.next.name)}</a>` : `<span>All lessons studied 🎉</span>`}
         <a class="btn small" href="#/notes">All lessons</a></div></div>`)(lessonProgress()) : ""}
 
+      ${window.LEARN ? window.LEARN.homeCard(APP) : ""}
+
       ${studyPlan(dl, sections)}
 
       <h2>${ex.name} sections</h2>
@@ -402,11 +404,12 @@
         <h1>${t.icon} ${esc(t.name)}</h1>
         <p class="sub">${where}<br>${s.total} practice questions${s.seen ? " · " + s.acc + "% correct so far" : ""} · about ${readMins(tid)} min read</p>
         ${t[S.track] ? "" : `<div class="trap" style="margin:0 0 12px">This topic is for the ${esc(homeExams)}, so it's not part of your ${EX().name} practice.</div>`}
-        ${lesson ? `<div class="row" style="margin:0 0 12px"><button class="btn small ${done ? "studied" : ""}" id="studied">${done ? "✓ Studied" : "Mark as studied"}</button></div>` : ""}
+        ${lesson ? `<div class="row" style="margin:0 0 12px"><button class="btn small ${done ? "studied" : ""}" id="studied">${done ? "✓ Studied" : "Mark as studied"}</button>${window.LEARN && window.LEARN.hasDrills(APP, tid) ? `<a class="btn small accent" href="#/learn/${tid}">🦉 Drill it in Learn mode</a>` : ""}</div>` : ""}
         ${heads.length >= 3 ? `<div class="card toc"><b>In this lesson</b><ol>${heads.map((h, i) => `<li><button class="linklike" data-h="${i}">${esc(h.text)}</button>${h.hot ? ` <span class="hot">Highly tested</span>` : ""}</li>`).join("")}</ol></div>` : ""}
         <div class="card notes">${html}</div>
         <div class="row mt">
           <button class="btn primary" id="practice-topic">Practice this ${lesson ? "lesson" : "topic"} (${s.total})</button>
+          ${window.LEARN && window.LEARN.hasDrills(APP, tid) ? `<a class="btn accent" href="#/learn/${tid}">🦉 Drill this lesson in Learn mode</a>` : ""}
           <a class="btn" href="#/cards/${tid}">Flashcards</a>
           ${lesson && !done ? `<button class="btn" id="studied-next">✓ Mark as studied${next ? " and go to next" : ""}</button>` : ""}
           <span class="spacer"></span>
@@ -865,7 +868,7 @@
   // Progress lives in this browser only, so a backup is how it moves between devices.
   const BACKUP_TAG = "CIROPREP1:";
   function backupData() {
-    return { v: 1, saved: Date.now(), q: S.q, exams: S.exams, cards: S.cards, read: S.read, dates: S.dates };
+    return { v: 1, saved: Date.now(), q: S.q, exams: S.exams, cards: S.cards, read: S.read, learn: S.learn, dates: S.dates };
   }
   function toCode(obj) {
     const json = JSON.stringify(obj);
@@ -905,9 +908,31 @@
     let reads = 0;
     for (const [k, v] of Object.entries(d.read || {})) if (Math.abs(v) > Math.abs(S.read[k] || 0)) { S.read[k] = v; reads++; }
     for (const [k, v] of Object.entries(d.dates || {})) if (v && !S.dates[k]) S.dates[k] = v;
+    mergeLearn(d.learn);
     migrateIds();
     save(quiet);
     return { added, updated, exams, reads };
+  }
+
+  // Learn mode progress: the newer record wins for each drill item and skill; XP per day and unit-test
+  // scores keep the higher value, so two devices used on the same day don't lose each other's work.
+  function mergeLearn(o) {
+    if (!o || typeof o !== "object") return;
+    const L = S.learn && typeof S.learn === "object" ? S.learn : (S.learn = {});
+    for (const k of ["it", "sk"]) {
+      const mine = L[k] || (L[k] = {});
+      for (const [id, r] of Object.entries(o[k] || {})) {
+        const last = k === "it" ? 4 : 1;
+        if (!mine[id] || (r[last] || 0) > (mine[id][last] || 0)) mine[id] = r;
+      }
+    }
+    for (const k of ["days", "ut"]) {
+      const mine = L[k] || (L[k] = {});
+      for (const [id, v] of Object.entries(o[k] || {})) if (!(mine[id] >= v)) mine[id] = v;
+    }
+    L.free = Object.assign({}, o.free || {}, L.free || {});
+    L.mod = Object.assign({}, o.mod || {}, L.mod || {});
+    if (!L.goal && o.goal) L.goal = o.goal;
   }
 
   // ----- Cloud sync -----
@@ -992,7 +1017,7 @@
   function packProgress(d) {
     const q = {};
     for (const [id, r] of Object.entries(d.q || {})) q[id] = [r.a || 0, r.c || 0, r.last ? 1 : 0, r.ts || 0];
-    return { v: 2, saved: Date.now(), q, exams: d.exams || [], cards: d.cards || {}, read: d.read || {}, dates: d.dates || {} };
+    return { v: 2, saved: Date.now(), q, exams: d.exams || [], cards: d.cards || {}, read: d.read || {}, learn: d.learn || {}, dates: d.dates || {} };
   }
   function unpackProgress(d) {
     if (!d || d.v !== 2) return d;
@@ -1323,6 +1348,14 @@
     draw("");
   };
 
+  // ---------- Learn mode (js/learn.js) ----------
+  // learn.js draws the Duolingo-style lessons; this is the part of the app it can use.
+  const APP = {
+    get S() { return S; }, save, esc, shuffle, hashId, record, EX, TOPICS, TOPIC, QUESTIONS, $app,
+    setKeys: f => { keyHandler = f; }
+  };
+  views.learn = arg => window.LEARN ? window.LEARN.view(APP, arg) : views.home();
+
   // ---------- Router ----------
   let keyHandler = null;
   function setTrack(t) {
@@ -1340,6 +1373,8 @@
     const route = parts[0];
     const navKey = route === "quiz" || route === "results" ? (S.session && S.session.mode === "exam" ? "exam" : "practice") : route;
     document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("active", a.dataset.r === navKey));
+    const learnLink = document.querySelector('#nav a[data-r="learn"]');
+    if (learnLink) learnLink.hidden = !(window.LEARN && window.LEARN.hasDrills(APP));
     document.querySelectorAll("#track button").forEach(b => b.classList.toggle("on", b.dataset.t === S.track));
     document.title = EX().name + " Prep";
     const view = views[route] || views.home;
