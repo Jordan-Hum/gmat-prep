@@ -125,7 +125,8 @@ window.TOPICS = [
   { id: "l2alt", name: "Alternative Investments",            icon: "🏗️", cfa2: "ALT" },
   { id: "l2pm",  name: "Portfolio Management",               icon: "🧺", cfa2: "PM" },
   { id: "l2eth", name: "Ethical and Professional Standards", icon: "⚖️", cfa2: "ETH" },
-  // LLQP (harmonized, common law): one lesson per chapter of the four module manuals
+  // Insurance of persons (Québec, AMF exams): the LLQP curriculum in its Civil Code version, one lesson per
+  // chapter for Life, A&S and Segregated Funds, and five lessons for Ethics and Professional Practice – Québec
   { id: "lqintro",      name: "Introduction to Life Insurance",                                      icon: "🛡️", llqp: "LIFE" },
   { id: "lqterm",       name: "Term Life Insurance",                                                 icon: "⏳", llqp: "LIFE" },
   { id: "lqwhole",      name: "Whole Life and Term-100 Insurance",                                   icon: "🏛️", llqp: "LIFE" },
@@ -154,10 +155,11 @@ window.TOPICS = [
   { id: "lqsegcontract", name: "Segregated Fund Contracts",                                           icon: "📃", llqp: "SEG" },
   { id: "lqanncontract", name: "Annuity Contracts",                                                   icon: "🗂️", llqp: "SEG" },
   { id: "lqgrouppen",   name: "Group Retirement and Investment Plans",                               icon: "🏦", llqp: "SEG" },
-  { id: "lqlaw",        name: "Legal Foundations of Insurance",                                      icon: "⚖️", llqp: "ETH" },
-  { id: "lqethics",     name: "Ethics, Duties and Fair Treatment of Clients",                        icon: "🤝", llqp: "ETH" },
-  { id: "lqreg",        name: "Regulation, Licensing and Consumer Protection",                       icon: "🏛️", llqp: "ETH" },
-  { id: "lqcompliance", name: "Privacy, Anti-Money Laundering and Professional Liability",           icon: "🔒", llqp: "ETH" }
+  { id: "lqqlaw",       name: "Québec's Legal Framework",                                            icon: "⚖️", llqp: "ETH" },
+  { id: "lqqcontract",  name: "The Insurance Contract under the Civil Code",                         icon: "📜", llqp: "ETH" },
+  { id: "lqqbenef",     name: "Beneficiaries, Seizure, Family and Successions",                      icon: "👪", llqp: "ETH" },
+  { id: "lqqreg",       name: "Regulating the Profession: AMF, Chambre and FISF",                     icon: "🏛️", llqp: "ETH" },
+  { id: "lqqethics",    name: "Professional Obligations and the Code of Ethics",                     icon: "🤝", llqp: "ETH" }
 ];
 
 // Element weightings, as published for each exam (question counts scaled to the exam length).
@@ -235,25 +237,25 @@ window.EXAMS = {
     ]
   },
   llqp: {
-    name: "LLQP",
-    full: "Life Licence Qualification Program",
+    name: "AMF",
+    full: "Insurance of Persons certificate · AMF exams (Québec)",
     questions: 130, minutes: 300,
-    heroNote: "4 separate module exams on the real thing (35, 35, 35 and 25 questions, 75 minutes each)",
-    blurb: "The course and exams for a life and accident & sickness insurance licence in every province and territory except Quebec (the harmonized, common law LLQP), taught from scratch with one lesson per chapter of the four module manuals.",
-    body: "the provincial insurance regulators",
-    format: "each module is its own exam, with four-option questions, many built around a short client case",
-    bankNote: "Written in the LLQP exam style: four-option questions, many built around a short client case, plus calculations (insurance needs, taxation, annuities and guarantees). Explanations give the reasoning.",
-    source: "Exam format (four modules; 35 questions for Life, Accident and Sickness, and Segregated Funds and Annuities, 25 for Ethics, each including 5 unscored pilot questions; 75 minutes per module; 60% to pass each module separately) follows the provincial regulators' published LLQP information as of 2026. Content follows the harmonized LLQP curriculum taught by accredited providers such as Business Career College and SeeWhy Learning. Notes and questions are original study material, not taken from any course. Dollar limits, tax rules and regulator requirements change, so confirm figures in your course manual and on your provincial regulator's site.",
+    heroNote: "4 separate AMF exams on the real thing (35, 35, 35 and 25 questions, 75 minutes each)",
+    blurb: "The training and AMF exams for a certificate in insurance of persons (financial security advisor) in Québec: the LLQP curriculum in its Civil Code version, taught from scratch, with a Duolingo-style Learn mode that drills every key fact.",
+    body: "the AMF",
+    format: "each exam is separate, with four-option questions, many built around a short client case",
+    bankNote: "Written in the AMF exam style: four-option questions, many built around a short client case, plus calculations (insurance needs, taxation, annuities, guarantees). Explanations give the reasoning. For active recall, use Learn mode: short drills you repeat until you get every item right.",
+    source: "Exam format (four AMF exams: Life Insurance, Accident and Sickness Insurance, and Segregated Funds and Annuities with 35 questions each, and Ethics and Professional Practice – Québec with 25, each including 5 unscored pilot questions; 60% needed on each) follows the AMF's published information as of 2026. Content follows the LLQP curriculum in its Civil Code version, as taught by AMF-recognized training providers, and Québec law (Civil Code of Québec, Distribution Act, the Code of ethics of the Chambre). Notes and questions are original study material, not taken from any manual or course. Dollar limits, tax rules and regulatory requirements change, so confirm figures in the AMF's current manuals and on lautorite.qc.ca.",
     lessons: true,
-    target: 0.6, targetNote: "you need 60% on each module",
-    mockNote: "On the real thing each LLQP module is a separate exam, so each mock below covers one module, with the real module's number of questions and 75 minutes.",
-    mocks: [[35, "Life Insurance module", "LIFE", 75], [35, "Accident & Sickness module", "AS", 75], [35, "Segregated Funds & Annuities module", "SEG", 75], [25, "Ethics & Professional Practice module", "ETH", 75], [20, "Quick 20 (all modules)"]],
-    searchHint: "'contestability', 'elimination period', 'maturity guarantee'",
+    target: 0.6, targetNote: "you need 60% on each exam",
+    mockNote: "On the real thing each AMF exam is separate, so each mock below covers one exam, with its number of questions and 75 minutes.",
+    mocks: [[35, "Life Insurance exam", "LIFE", 75], [35, "Accident & Sickness Insurance exam", "AS", 75], [35, "Segregated Funds & Annuities exam", "SEG", 75], [25, "Ethics & Professional Practice – Québec exam", "ETH", 75], [20, "Quick 20 (all exams)"]],
+    searchHint: "'irrevocable', 'elimination period', 'maturity guarantee'",
     elements: [
-      { id: "LIFE", name: "Life Insurance",                                 n: 35, label: "its own 35-question exam (75 min)" },
-      { id: "AS",   name: "Accident and Sickness Insurance",                n: 35, label: "its own 35-question exam (75 min)" },
-      { id: "SEG",  name: "Segregated Funds and Annuities",                 n: 35, label: "its own 35-question exam (75 min)" },
-      { id: "ETH",  name: "Ethics and Professional Practice (Common Law)",  n: 25, label: "its own 25-question exam (75 min)" }
+      { id: "LIFE", name: "Life Insurance",                                  n: 35, label: "its own 35-question exam (75 min)" },
+      { id: "AS",   name: "Accident and Sickness Insurance",                 n: 35, label: "its own 35-question exam (75 min)" },
+      { id: "SEG",  name: "Segregated Funds and Annuities",                  n: 35, label: "its own 35-question exam (75 min)" },
+      { id: "ETH",  name: "Ethics and Professional Practice – Québec",       n: 25, label: "its own 25-question exam (75 min)" }
     ]
   },
   cfa2: {
