@@ -404,12 +404,13 @@
         <h1>${t.icon} ${esc(t.name)}</h1>
         <p class="sub">${where}<br>${s.total} practice questions${s.seen ? " · " + s.acc + "% correct so far" : ""} · about ${readMins(tid)} min read</p>
         ${t[S.track] ? "" : `<div class="trap" style="margin:0 0 12px">This topic is for the ${esc(homeExams)}, so it's not part of your ${EX().name} practice.</div>`}
-        ${lesson ? `<div class="row" style="margin:0 0 12px"><button class="btn small ${done ? "studied" : ""}" id="studied">${done ? "✓ Studied" : "Mark as studied"}</button>${window.LEARN && window.LEARN.hasDrills(APP, tid) ? `<a class="btn small accent" href="#/learn/${tid}">🦉 Drill it in Learn mode</a>` : ""}</div>` : ""}
+        ${lesson ? `<div class="row" style="margin:0 0 12px"><button class="btn small ${done ? "studied" : ""}" id="studied">${done ? "✓ Studied" : "Mark as studied"}</button>${window.LEARN && window.LEARN.hasDrills(APP, tid) ? `<a class="btn small" href="#/learn/pre-${tid}" title="Answering before you read primes your memory: you'll notice and remember the answers better.">🎯 Pre-test: 5 questions before you read</a><a class="btn small accent" href="#/learn/${tid}">🦉 Drill it in Learn mode</a>` : ""}</div>` : ""}
         ${heads.length >= 3 ? `<div class="card toc"><b>In this lesson</b><ol>${heads.map((h, i) => `<li><button class="linklike" data-h="${i}">${esc(h.text)}</button>${h.hot ? ` <span class="hot">Highly tested</span>` : ""}</li>`).join("")}</ol></div>` : ""}
         <div class="card notes">${html}</div>
         <div class="row mt">
           <button class="btn primary" id="practice-topic">Practice this ${lesson ? "lesson" : "topic"} (${s.total})</button>
           ${window.LEARN && window.LEARN.hasDrills(APP, tid) ? `<a class="btn accent" href="#/learn/${tid}">🦉 Drill this lesson in Learn mode</a>` : ""}
+          ${window.LEARN && window.LEARN.hasTeach(APP, tid) ? `<a class="btn" href="#/learn/teach-${tid}" title="The Feynman Technique: explain the key ideas in plain words, then check what you missed.">🧠 Teach it back</a>` : ""}
           <a class="btn" href="#/cards/${tid}">Flashcards</a>
           ${lesson && !done ? `<button class="btn" id="studied-next">✓ Mark as studied${next ? " and go to next" : ""}</button>` : ""}
           <span class="spacer"></span>
@@ -933,6 +934,18 @@
     L.free = Object.assign({}, o.free || {}, L.free || {});
     L.mod = Object.assign({}, o.mod || {}, L.mod || {});
     if (!L.goal && o.goal) L.goal = o.goal;
+    // Client cases: [best %, due day, last %, minute, passes in a row]; the newer record wins, best is kept.
+    const cs = L.cs || (L.cs = {});
+    for (const [id, r] of Object.entries(o.cs || {})) {
+      const m = cs[id];
+      if (!m || (r[3] || 0) > (m[3] || 0)) cs[id] = r.slice();
+      if (m) cs[id][0] = Math.max(m[0] || 0, r[0] || 0);
+    }
+    // Today's study plan: the same day's steps are combined; otherwise the newer day wins.
+    if (o.plan && o.plan.d) {
+      if (!L.plan || !L.plan.d || o.plan.d > L.plan.d) L.plan = { d: o.plan.d, k: Object.assign({}, o.plan.k) };
+      else if (o.plan.d === L.plan.d) L.plan.k = Object.assign({}, o.plan.k, L.plan.k);
+    }
   }
 
   // ----- Cloud sync -----
@@ -1066,7 +1079,10 @@
     if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + stable(v[k])).join(",") + "}";
     return JSON.stringify(v);
   }
-  const progressOf = d => stable({ q: d.q || {}, exams: d.exams || [], cards: d.cards || {}, read: d.read || {}, dates: d.dates || {} });
+  // What counts as "the same progress" when deciding whether to upload. Learn mode is included (without
+  // per-device display settings: the last module viewed and the daily goal), so drill-only sessions sync too.
+  const learnOf = l => { const o = Object.assign({}, l || {}); delete o.mod; delete o.goal; return o; };
+  const progressOf = d => stable({ q: d.q || {}, exams: d.exams || [], cards: d.cards || {}, read: d.read || {}, dates: d.dates || {}, learn: learnOf(d.learn) });
 
   function setSyncStatus(status, error) {
     syncState = { status, error: error || "" };
@@ -1352,7 +1368,8 @@
   // learn.js draws the Duolingo-style lessons; this is the part of the app it can use.
   const APP = {
     get S() { return S; }, save, esc, shuffle, hashId, record, EX, TOPICS, TOPIC, QUESTIONS, $app,
-    setKeys: f => { keyHandler = f; }
+    setKeys: f => { keyHandler = f; },
+    syncText: () => syncStatusText()
   };
   views.learn = arg => window.LEARN ? window.LEARN.view(APP, arg) : views.home();
 
@@ -1383,4 +1400,6 @@
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
   render();
   if (sync) syncNow();
+  // Ask the browser to keep this site's saved progress even when it's short of space (it may say no).
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch (e) { /* ignore */ }
 })();
